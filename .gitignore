@@ -1,0 +1,16 @@
+# Nothing from the game, or made from it, may ever be committed here.
+local/
+out/
+/build*/
+__pycache__/
+*.iso
+*.xex
+*.ipa
+*.app/
+*.dylib
+*.xsh
+*.xpso
+*.log
+*.zip
+*.tar*
+.DS_Store

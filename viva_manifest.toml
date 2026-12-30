@@ -1,0 +1,31 @@
+# ReXGlue manifest for Viva Pinata (Xbox 360, title 4D5307F2, default.xex 0.0.0.1).
+# stage.py copies this file to local/, where the code generator runs. The addresses below belong
+# to that one executable; game_fixes.cpp explains the hooks.
+
+[project]
+name = "viva"
+sdk_version = "0.13.1"
+game_root = "input"
+
+[entrypoint]
+file_path = "input/default.xex"
+out_directory_path = "generated/default"
+
+# Six small functions that nothing calls directly, so the generator's analysis does not find them,
+# and the ends of two functions that lie behind the code of their C++ catch blocks.
+[entrypoint.functions]
+0x82481D70 = { size = 24 }
+0x82481D88 = { size = 16 }
+0x82481D98 = { size = 8 }
+0x82481DA0 = { size = 8 }
+0x82481DA8 = { size = 8 }
+0x82481DB0 = { size = 16 }
+0x82630554 = { size = 28, parent = 0x826300A0 }
+0x82672F14 = { size = 28, parent = 0x82672A68 }
+
+# The rendering thread compares the write position (r8) and the read position (r9) of its ring of
+# draw commands. The hook pauses the thread when they are equal, which means the ring is empty.
+[[entrypoint.midasm_hook]]
+address = 0x823AECE8
+name = "VivaRenderRingPoll"
+registers = ["r8", "r9"]
